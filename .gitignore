@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Runtime/local data — never publish
+logs.txt
+received/
+*.log
+device_key.pem
+device_cert.pem
+devices.json
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

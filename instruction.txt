@@ -1,0 +1,82 @@
+ZED LINK 1.0 BETA [RU]
+======================
+
+Быстрый старт
+-------------
+1. Запусти ZedLink.exe. При первом запуске Windows Firewall может запросить доступ к сети — разреши для частных сетей.
+2. Чат: на одном ПК выбери «Чат → Хост», на другом — «Чат → Клиент» и введи IP хоста. Для проверки на одном ПК можно открыть второе окно.
+3. Файлы: в главном меню выбери «Проводник → Хост» или «Клиент», подключись по IP. В строке ввода:
+   /get — запросить файл у собеседника;
+   /to  — предложить свой файл без запроса собеседника.
+4. Порт по умолчанию 5000, меняется в настройках.
+
+Безопасность
+------------
+При первом запуске программа создаёт ключ устройства в %APPDATA%\ZedLink.
+Постоянный код устройства можно посмотреть в настройках. При подключении хост подтверждает каждое устройство через Y/N; новое устройство получает статус [NEW], доверенное - [TRUST]. Весь обмен идёт по TLS 1.3.
+
+Команды в сеансе
+----------------
+/get — запросить файл (только «Проводник»)
+/to — предложить файл (только «Проводник»)
+/show, /clear — история чата; /who — участники; /kick <код> — отключить участника (хост)
+/color <код>, /terminal, /cancel, /help, /exit
+
+Виджеты
+-------
+Для виджетов правого блока главного меню предусмотрена папка workshop. Сейчас она пуста:
+виджет с волной временно убран из поставки. Виджеты — это JSON-файлы с кадрами анимации,
+без исполняемого кода. Пункт настроек остался; если виджетов нет или все
+выключены, показывается X.
+
+Сборка из исходников
+--------------------
+Нужен Python 3.10+. Запусти SB.bat: он сам установит cryptography и PyInstaller и соберёт exe.
+Можно и вручную:
+    pip install -r requirements.txt
+    SB.bat
+или вручную:
+    python -m PyInstaller --clean --noconfirm --onefile --icon=app.ico --name ZedLink zedlink.py
+Готовый exe появится в dist\ZedLink.exe. Файлы build, dist и *.spec на GitHub не нужны.
+
+================================================================================================
+
+ZED LINK 1.0 BETA [EN]
+======================
+
+Quick Start
+-------------
+1. Run ZedLink.exe. On the first launch, Windows Firewall may request network access — allow it for private networks.
+2. Chat: on one PC, select “Chat → Host”; on the other, select “Chat → Client” and enter the host’s IP. To test on one PC, you can open a second window.
+3. Files: in the main menu, select “Explorer → Host” or “Client” and connect via IP. In the input line:
+ /get — request a file from the interlocutor;
+ /to — offer your own file without requesting it from the interlocutor.
+4. The default port is 5000; it can be changed in the settings.
+
+Security
+------------
+On the first launch, the program creates a device key in %APPDATA%\ZedLink.
+The permanent device code can be viewed in the settings. When connecting, the host confirms each device via Y/N; a new device receives the [NEW] status, a trusted one — [TRUST]. All communication is carried out via TLS 1.3.
+
+Commands in the session
+----------------
+/get — request a file (only “Explorer”)
+/to — propose a file (only “Explorer”)
+/show, /clear — chat history; /who — participants; /kick <code> — disconnect a participant (host)
+/color <code>, /terminal, /cancel, /help, /exit
+
+Widgets
+-------
+For widgets in the right block of the main menu, a workshop folder is provided. Currently, it is empty:
+the wave widget has been temporarily removed from the distribution. Widgets are JSON files with animation frames,
+without executable code. The settings item remains; if there are no widgets or all are disabled, X is displayed.
+
+Building from source
+--------------------
+Python 3.10+ is required. Run SB.bat: it will install cryptography and PyInstaller on its own and build the exe.
+You can also do it manually:
+ pip install -r requirements.txt
+ SB.bat
+or manually:
+ python -m PyInstaller --clean --noconfirm --onefile --icon=app.ico --name ZedLink zedlink.py
+The finished exe will appear in dist\ZedLink.exe. The build, dist, and *.spec files are not needed on GitHub.
